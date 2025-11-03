@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stocky - Modo Invitado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e8eded;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            object-fit: contain;
+        }
+
+        .user-icon {
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        /* Menú desplegable */
+        .user-menu {
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            padding: 20px;
+            width: 200px;
+            display: none;
+            z-index: 1000;
+        }
+
+        .user-menu.active {
+            display: block;
+        }
+
+        .user-menu h3 {
+            color: #17858f;
+            font-size: 16px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .menu-btn {
+            width: 100%;
+            background-color: #17858f;
+            color: white;
+            border: none;
+            padding: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 3px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            background-color: #136d75;
+        }
+
+        /* Barra de búsqueda */
+        .search-container {
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #17858f;
+            border-radius: 25px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #136d75;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            font-size: 12px;
+            color: #666;
+            flex-wrap: wrap;
+        }
+
+        .filter-item {
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 3px;
+            transition: background-color 0.3s ease;
+        }
+
+        .filter-item:hover {
+            background-color: #d0e0e3;
+        }
+
+        /* Grid de productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .product-card {
+            background-color: white;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-color: #17858f;
+        }
+
+        .product-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 10px;
+        }
+
+        .product-name {
+            font-size: 13px;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 3px;
+        }
+
+        .product-store {
+            font-size: 11px;
+            color: #999;
+        }
+
+        /* Botón inicio */
+        .btn-inicio {
+            background-color: #17858f;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-inicio:hover {
+            background-color: #136d75;
+        }
+
+        /* Tagline */
+        .tagline {
+            color: #17858f;
+            font-size: 14px;
+            font-style: italic;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Modal de producto */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .modal-price {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .modal-store {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            background-color: #17858f;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn:hover {
+            background-color: #136d75;
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 15px;
+            }
+
+            .product-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <img src="logo-stocky.png" alt="Stocky Logo" class="logo-icon" onclick="window.location.href='index.html'">
+
+        <svg class="user-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" id="userIcon">
+            <circle cx="50" cy="50" r="45" fill="none" stroke="#17858f" stroke-width="3"/>
+            <circle cx="50" cy="40" r="15" fill="#17858f"/>
+            <path d="M 25 75 Q 25 55 50 55 Q 75 55 75 75" fill="#17858f"/>
+        </svg>
+    </div>
+
+    <!-- Menú desplegable -->
+    <div class="user-menu" id="userMenu">
+        <h3>¡Bienvenido!</h3>
+        <button class="menu-btn" onclick="alert('Función disponible próximamente')">Iniciar Sesión</button>
+        <button class="menu-btn" onclick="window.location.href='cliente-login.html#registroSection'">Registrarse</button>
+    </div>
+
+    <!-- Barra de búsqueda -->
+    <div class="search-container">
+        <input type="text" class="search-box" placeholder="Escriba el producto a buscar">
+    </div>
+
+    <!-- Filtros -->
+    <div class="filter-bar">
+        <span class="filter-item">FILTRAR:</span>
+        <span class="filter-item">CATEGORÍA</span>
+        <span class="filter-item">TIENDA</span>
+        <span class="filter-item">UBICACIÓN</span>
+    </div>
+
+    <!-- Grid de productos -->
+    <div class="products-grid" id="productsGrid">
+        <!-- Los productos se generarán con JavaScript -->
+    </div>
+
+    <!-- Botón inicio -->
+    <a href="index.html" class="btn-inicio">INICIO</a>
+
+    <!-- Tagline -->
+    <p class="tagline">Compra, vende y gestiona sin complicaciones</p>
+
+    <!-- Modal de producto -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <svg class="modal-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <rect x="25" y="40" width="50" height="35" fill="none" stroke="#17858f" stroke-width="3" rx="3"/>
+                <path d="M 30 40 Q 30 25 50 25 Q 70 25 70 40" fill="none" stroke="#17858f" stroke-width="3"/>
+                <circle cx="42" cy="30" r="3" fill="#17858f"/>
+                <rect x="45" y="27" width="4" height="8" fill="#17858f"/>
+                <circle cx="58" cy="32" r="3" fill="#17858f"/>
+            </svg>
+            <h2 class="modal-title" id="modalProductName">Producto.13</h2>
+            <p class="modal-price" id="modalProductPrice">$$$</p>
+            <p class="modal-store" id="modalProductStore">TIENDA</p>
+            <div class="modal-buttons">
+                <button class="modal-btn" onclick="alert('Iniciar sesión - Disponible próximamente')">INICIAR SESIÓN</button>
+                <button class="modal-btn" onclick="window.location.href='cliente-login.html#registroSection'">REGISTRARSE</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de productos
+        const productos = [
+            { id: 1, nombre: 'Producto.1', precio: '$$$', tienda: 'TIENDA' },
+            { id: 2, nombre: 'Producto.2', precio: '$$$', tienda: 'TIENDA' },
+            { id: 3, nombre: 'Producto.3', precio: '$$$', tienda: 'TIENDA' },
+            { id: 4, nombre: 'Producto.4', precio: '$$$', tienda: 'TIENDA' },
+            { id: 5, nombre: 'Producto.5', precio: '$$$', tienda: 'TIENDA' },
+            { id: 6, nombre: 'Producto.6', precio: '$$$', tienda: 'TIENDA' },
+            { id: 7, nombre: 'Producto.7', precio: '$$$', tienda: 'TIENDA' },
+            { id: 8, nombre: 'Producto.8', precio: '$$$', tienda: 'TIENDA' },
+            { id: 9, nombre: 'Producto.9', precio: '$$$', tienda: 'TIENDA' },
+            { id: 10, nombre: 'Producto.10', precio: '$$$', tienda: 'TIENDA' },
+            { id: 11, nombre: 'Producto.11', precio: '$$$', tienda: 'TIENDA' },
+            { id: 12, nombre: 'Producto.12', precio: '$$$', tienda: 'TIENDA' },
+            { id: 13, nombre: 'Producto.13', precio: '$$$', tienda: 'TIENDA' },
+            { id: 14, nombre: 'Producto.14', precio: '$$$', tienda: 'TIENDA' },
+            { id: 15, nombre: 'Producto.15', precio: '$$$', tienda: 'TIENDA' },
+            { id: 16, nombre: 'Producto.16', precio: '$$$', tienda: 'TIENDA' }
+        ];
+
+        // Generar productos
+        const productsGrid = document.getElementById('productsGrid');
+        productos.forEach(producto => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <svg class="product-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="25" y="40" width="50" height="35" fill="none" stroke="#17858f" stroke-width="3" rx="3"/>
+                    <path d="M 30 40 Q 30 25 50 25 Q 70 25 70 40" fill="none" stroke="#17858f" stroke-width="3"/>
+                    <circle cx="42" cy="30" r="3" fill="#17858f"/>
+                    <rect x="45" y="27" width="4" height="8" fill="#17858f"/>
+                    <circle cx="58" cy="32" r="3" fill="#17858f"/>
+                </svg>
+                <div class="product-name">${producto.nombre}</div>
+                <div class="product-price">${producto.precio}</div>
+                <div class="product-store">${producto.tienda}</div>
+            `;
+            card.onclick = () => abrirModal(producto);
+            productsGrid.appendChild(card);
+        });
+
+        // Menú de usuario
+        const userIcon = document.getElementById('userIcon');
+        const userMenu = document.getElementById('userMenu');
+
+        userIcon.addEventListener('click', function(e) {
+            e.stopPropagation();
+            userMenu.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer click fuera
+        document.addEventListener('click', function(e) {
+            if (!userMenu.contains(e.target) && e.target !== userIcon) {
+                userMenu.classList.remove('active');
+            }
+        });
+
+        // Modal de producto
+        const modal = document.getElementById('productModal');
+        const modalProductName = document.getElementById('modalProductName');
+        const modalProductPrice = document.getElementById('modalProductPrice');
+        const modalProductStore = document.getElementById('modalProductStore');
+
+        function abrirModal(producto) {
+            modalProductName.textContent = producto.nombre;
+            modalProductPrice.textContent = producto.precio;
+            modalProductStore.textContent = producto.tienda;
+            modal.classList.add('active');
+        }
+
+        // Cerrar modal al hacer click fuera
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // Cerrar modal con tecla ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                modal.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

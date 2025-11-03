@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stocky - Gestión de Inventario</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e8eded;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .logo-container {
+            margin-bottom: 40px;
+        }
+
+        .logo-img {
+            width: 140px; /* Ajusta según tu imagen */
+            height: auto;
+        }
+
+        h1 {
+            color: #17858f;
+            font-size: 48px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+            margin-top: 10px;
+            margin-bottom: 60px;
+            font-family: 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+        }
+
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 100px;
+        }
+
+        .btn {
+            background-color: #17858f;
+            color: white;
+            border: none;
+            padding: 16px 50px;
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #136d75;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .tagline {
+            color: #17858f;
+            font-size: 17px;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        @media (max-width: 600px) {
+            .logo-img {
+                width: 110px;
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+
+            .btn {
+                padding: 14px 40px;
+                font-size: 14px;
+            }
+
+            .tagline {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-container">
+            <!-- Aquí pones tu logo -->
+            <img src="logo-stocky.png" alt="Logo Stocky" class="logo-img">
+            <h1>STOCKY</h1>
+        </div>
+
+        <div class="buttons-container">
+            <a href="tienda-login.html" class="btn">Soy una tienda</a>
+            <a href="cliente-login.html" class="btn">Soy un cliente</a>
+        </div>
+
+        <p class="tagline">Compra, vende y gestiona sin complicaciones</p>
+    </div>
+</body>
+</html>

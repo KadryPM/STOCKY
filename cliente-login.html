@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stocky - Cliente</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e8eded;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .header {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+            margin-top: 20px;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: #17858f;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #17858f;
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin: 15px 0;
+            font-size: 12px;
+        }
+
+        .forgot-password a {
+            color: #17858f;
+            text-decoration: none;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .btn-primary, .btn-secondary {
+            background-color: #17858f;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            background-color: #136d75;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #17858f;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #136d75;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .footer-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .btn-inicio, .btn-invitado {
+            background-color: #17858f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+        }
+
+        .btn-inicio:hover, .btn-invitado:hover {
+            background-color: #136d75;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .tagline {
+            color: #17858f;
+            font-size: 16px;
+            font-style: italic;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+
+            .logo-img {
+                width: 35px;
+                height: 35px;
+            }
+
+            .logo-text {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="logo-stocky.png" alt="Stocky Logo" class="logo-img">
+        <span class="logo-text">STOCKY</span>
+    </div>
+
+    <div class="container">
+        <!-- Sección de Login -->
+        <div id="loginSection" class="form-section active">
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsuario">Usuario:</label>
+                    <input type="text" id="loginUsuario" name="usuario" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginContrasena">Contraseña:</label>
+                    <input type="password" id="loginContrasena" name="contrasena" required>
+                </div>
+
+                <div class="forgot-password">
+                    <a href="#" id="forgotPasswordLink">¿Has olvidado la contraseña?</a>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn-primary" id="btnIngresar">INGRESAR</button>
+                    <button type="button" class="btn-secondary" id="btnRegistrarse">REGISTRARSE</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Sección de Registro -->
+        <div id="registroSection" class="form-section">
+            <form id="registroForm">
+                <div class="form-group">
+                    <label for="regNombre">Nombre:</label>
+                    <input type="text" id="regNombre" name="nombre" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regApellido">Apellido:</label>
+                    <input type="text" id="regApellido" name="apellido" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regCorreo">Correo Electrónico:</label>
+                    <input type="email" id="regCorreo" name="correo" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regTelefono">Teléfono/Whatsapp:</label>
+                    <input type="text" id="regTelefono" name="telefono" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regDireccion">Dirección:</label>
+                    <input type="text" id="regDireccion" name="direccion" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regCiudad">Ciudad:</label>
+                    <input type="text" id="regCiudad" name="ciudad" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regMetodoPago">Método de Pago:</label>
+                    <input type="text" id="regMetodoPago" name="metodoPago" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regUsuario">Usuario:</label>
+                    <input type="text" id="regUsuario" name="usuario" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regContrasena">Contraseña:</label>
+                    <input type="password" id="regContrasena" name="contrasena" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regConfirmarContrasena">Confirmar Contraseña:</label>
+                    <input type="password" id="regConfirmarContrasena" name="confirmarContrasena" required>
+                </div>
+
+                <button type="submit" class="btn-submit">LISTO</button>
+            </form>
+
+            <div class="btn-group" style="margin-top: 20px;">
+                <button type="button" class="btn-primary" id="btnVolverLogin">VOLVER AL LOGIN</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-buttons">
+        <a href="index.html" class="btn-inicio">INICIO</a>
+        <a href="#invitado" class="btn-invitado">INVITADO</a>
+    </div>
+
+    <p class="tagline">Compra, vende y gestiona sin complicaciones</p>
+
+    <script>
+        // Elementos
+        const loginSection = document.getElementById('loginSection');
+        const registroSection = document.getElementById('registroSection');
+        const btnRegistrarse = document.getElementById('btnRegistrarse');
+        const btnVolverLogin = document.getElementById('btnVolverLogin');
+        const btnIngresar = document.getElementById('btnIngresar');
+        const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+        const registroForm = document.getElementById('registroForm');
+
+        // Verificar si hay un hash en la URL para mostrar la sección de registro
+        if (window.location.hash === '#registroSection') {
+            loginSection.classList.remove('active');
+            registroSection.classList.add('active');
+        }
+
+        // Cambiar a registro
+        btnRegistrarse.addEventListener('click', function() {
+            loginSection.classList.remove('active');
+            registroSection.classList.add('active');
+        });
+
+        // Volver a login
+        btnVolverLogin.addEventListener('click', function() {
+            registroSection.classList.remove('active');
+            loginSection.classList.add('active');
+        });
+
+        // Botón ingresar deshabilitado
+        btnIngresar.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Función de ingreso - estará disponible próximamente');
+        });
+
+        // Enlace olvidó contraseña
+        forgotPasswordLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Recuperación de contraseña - estará disponible próximamente');
+        });
+
+        // Botón invitado
+        document.querySelector('.btn-invitado').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = 'invitado.html';
+        });
+
+        // Procesar registro
+        registroForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const contrasena = document.getElementById('regContrasena').value;
+            const confirmarContrasena = document.getElementById('regConfirmarContrasena').value;
+
+            if (contrasena !== confirmarContrasena) {
+                alert('Las contraseñas no coinciden');
+                return;
+            }
+
+            // Aquí iría la lógica para enviar el registro
+            alert('Registro completado exitosamente (funcionalidad en desarrollo)');
+            
+            // Volver al login
+            registroSection.classList.remove('active');
+            loginSection.classList.add('active');
+            registroForm.reset();
+        });
+    </script>
+</body>
+</html>
